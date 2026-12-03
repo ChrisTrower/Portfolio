@@ -17,3 +17,23 @@ cards.forEach(card => {
     card.style.transition = "all 0.6s ease";
     observer.observe(card);
 });
+
+
+
+
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, {
+  threshold: 0.15 // Triggers when 15% of the element is visible
+});
+
+// Automatically apply to all sections and project cards
+document.querySelectorAll('section, .card').forEach((el) => {
+  el.classList.add('fade-in');
+  observer.observe(el);
+});
