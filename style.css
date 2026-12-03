@@ -56,6 +56,11 @@ nav a {
 .hero h1 {
     font-size: 3rem;
     margin-bottom: 10px;
+    background: linear-gradient(90deg, #1f6feb, #f85149);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
 }
 
 .hero p {
