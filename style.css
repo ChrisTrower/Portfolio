@@ -156,6 +156,7 @@ section h2 {
   transform: translateY(0);
 }
 
+/* Responsive embedded video */
 .video-container {
   position: relative;
   width: 100%;
