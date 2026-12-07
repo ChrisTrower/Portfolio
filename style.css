@@ -38,10 +38,14 @@ nav ul {
 }
 
 nav a {
-    color: white;
-    text-decoration: none;
+  color: #f85149;
+  text-decoration: none;
+  transition: opacity 0.25s ease;
 }
 
+nav a:hover {
+  opacity: 0.8;
+}
 .hero {
     height: 80vh;
     display: flex;
