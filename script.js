@@ -1,39 +1,33 @@
-// Fade-in animation for project cards
+document.addEventListener("DOMContentLoaded", () => {
+  const fadeTargets = document.querySelectorAll("section, .card, .fade-in");
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-const cards = document.querySelectorAll('.card');
-
-const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-        if(entry.isIntersecting){
-            entry.target.style.opacity = "1";
-            entry.target.style.transform = "translateY(0)";
-        }
-    });
-});
-
-cards.forEach(card => {
-    card.style.opacity = "0";
-    card.style.transform = "translateY(30px)";
-    card.style.transition = "all 0.6s ease";
-    observer.observe(card);
-});
-
-
-
-
-
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-    }
+  fadeTargets.forEach((el) => {
+    el.classList.add("fade-in");
   });
-}, {
-  threshold: 0.15 // Triggers when 15% of the element is visible
-});
 
-// Automatically apply to all sections and project cards
-document.querySelectorAll('section, .card').forEach((el) => {
-  el.classList.add('fade-in');
-  observer.observe(el);
+  if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+    fadeTargets.forEach((el) => {
+      el.classList.add("visible");
+    });
+    return;
+  }
+
+  const scrollObserver = new IntersectionObserver(
+    (entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          obs.unobserve(entry.target);
+        }
+      });
+    },
+    {
+      threshold: 0.15,
+    }
+  );
+
+  fadeTargets.forEach((el) => {
+    scrollObserver.observe(el);
+  });
 });
