@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const fadeTargets = document.querySelectorAll("section, .card, .fade-in");
+  const fadeTargets = document.querySelectorAll("#about, #contact, .card, .fade-in");
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   fadeTargets.forEach((el) => {
@@ -23,7 +23,7 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     },
     {
-      threshold: 0.15,
+      threshold: 0.1,
     }
   );
 
