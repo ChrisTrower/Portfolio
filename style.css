@@ -148,7 +148,40 @@ section h2 {
 }
 
 
+.certifications {
+  margin-top: 28px;
+}
 
+.certifications h3 {
+  font-size: 1.25rem;
+  margin-bottom: 16px;
+  color: #e6edf3;
+}
+
+.cert-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+
+.cert-badge {
+  width: auto;
+  max-width: 140px;
+  max-height: 110px;
+  object-fit: contain;
+  padding: 10px;
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 10px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.cert-badge:hover {
+  transform: translateY(-3px);
+  border-color: #58a6ff;
+}
 
 
 
